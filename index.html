@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="动物科技学院实验室安全知识竞赛。报名参加消防、危险化学品和生物安全知识答题。">
+  <meta name="teacher-admin-url" content="https://animal-science-lab-safety.animal-science-lab-366856019.workers.dev/">
+  <meta name="theme-color" content="#f8f9fb">
+  <title>实验室安全知识竞赛 · 动物科技学院</title>
+  <link rel="stylesheet" href="./assets/contest.css?v=2">
+</head>
+<body>
+  <svg aria-hidden="true" width="0" height="0" class="icon-library" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 22c.32-.08 8-3.54 8-10V5l-8-3-8 3v7c0 6.46 7.68 9.92 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24"><path d="M4 5v15h16M9 16v-4m5 4V8m5 8V5"/></symbol>
+    <symbol id="icon-qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h3v3h4v4h-4m-3 0v-3m7-4h-1M6 6h1m10 0h1M6 17h1"/></symbol>
+    <symbol id="icon-fire" viewBox="0 0 24 24"><path d="M12 22c4.42 0 7.5-3.11 7.5-7.1 0-3.34-1.87-5.49-4-6.9.1 2.1-.71 3.19-1.65 3.6C14 6.8 11.78 4.2 9.8 2 10 8.3 4.5 9.4 4.5 14.9 4.5 18.89 7.58 22 12 22Z"/><path d="M12 22c-2.05 0-3.3-1.5-3.3-3.35s1.19-3.2 3.3-4.65c2.1 1.45 3.3 2.8 3.3 4.65S14.05 22 12 22Z"/></symbol>
+    <symbol id="icon-flask" viewBox="0 0 24 24"><path d="M9 3h6m-5 0v7l-5.6 9a1.3 1.3 0 0 0 1.1 2h13a1.3 1.3 0 0 0 1.1-2L14 10V3m-6.9 12h9.8"/></symbol>
+    <symbol id="icon-bio" viewBox="0 0 24 24"><path d="M5 4c0 7 14 9 14 16M19 4c0 7-14 9-14 16M5.5 7h13M5.5 17h13"/><path d="M8 10h8m-8 4h8"/></symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 17v4h16v-4"/></symbol>
+  </svg>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home">
+        <span class="brand-logo"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg></span>
+        <span class="brand-text"><strong>动物科技学院</strong><small>COLLEGE OF ANIMAL SCIENCE</small></span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="#home" data-nav="home">竞赛首页</a>
+        <a href="#register" data-nav="register">参赛答题</a>
+        <a class="teacher-link" href="#teacher" data-nav="teacher"><svg class="icon" aria-hidden="true"><use href="#icon-chart"/></svg>教师后台</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <section id="view-home" data-view="home" aria-labelledby="home-heading">
+      <div class="hero">
+        <div class="hero-body">
+          <span class="eyebrow">学院线上竞赛</span>
+          <h1 id="home-heading">实验室安全<span>知识竞赛</span></h1>
+          <p>围绕消防、危险化学品与生物安全，用 50 道情景题检验实验室安全判断。</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#register">报名参赛 <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+            <button class="btn btn-ghost" type="button" id="rules-open">竞赛规则</button>
+          </div>
+        </div>
+      </div>
+      <div class="home-grid">
+        <section class="card overview" aria-labelledby="overview-heading">
+          <div class="overview-head">
+            <h2 class="section-title" id="overview-heading">竞赛概览</h2>
+            <p class="assist">每题 2 分 · 满分 100 分</p>
+          </div>
+          <div class="numbers" aria-label="试题构成">
+            <div><strong>50</strong><span>总题数</span></div>
+            <div><strong>25</strong><span>单选题</span></div>
+            <div><strong>10</strong><span>判断题</span></div>
+            <div><strong>15</strong><span>多选题</span></div>
+          </div>
+          <div class="topics">
+            <div class="topic"><span class="topic-mark mark-fire"><svg class="icon" aria-hidden="true"><use href="#icon-fire"/></svg></span>消防安全</div>
+            <div class="topic"><span class="topic-mark mark-flask"><svg class="icon" aria-hidden="true"><use href="#icon-flask"/></svg></span>危险化学品</div>
+            <div class="topic"><span class="topic-mark mark-bio"><svg class="icon" aria-hidden="true"><use href="#icon-bio"/></svg></span>生物安全</div>
+          </div>
+        </section>
+        <section class="card join-card" aria-labelledby="scan-heading">
+          <div><h2 class="section-title" id="scan-heading">扫码报名</h2><svg class="icon" aria-hidden="true"><use href="#icon-qr"/></svg></div>
+          <div class="scan-content">
+            <div class="qr-box">
+              <img id="registration-qr" width="89" height="89" alt="参赛报名二维码" hidden>
+              <svg class="icon qr-fallback" id="qr-fallback" aria-hidden="true"><use href="#icon-qr"/></svg>
+            </div>
+            <div>
+              <strong id="scan-title">手机扫码参赛</strong>
+              <p class="assist" id="scan-note">发布到 GitHub Pages 后显示报名二维码。</p>
+              <button class="text-link" type="button" id="copy-link" hidden>复制报名链接</button>
+              <a class="text-link" id="scan-direct" href="#register">直接进入报名</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section data-view="register" class="page-narrow" aria-labelledby="register-heading" hidden>
+      <div class="page-head">
+        <h1 id="register-heading">报名参赛</h1>
+        <p>填写姓名、学号和班级后开始作答。</p>
+      </div>
+      <form id="signup-form" class="card form-card signup-form">
+        <label class="field">姓名<input name="name" required maxlength="32" autocomplete="name" placeholder="请输入姓名"></label>
+        <label class="field">学号<input name="studentId" required maxlength="32" pattern="[A-Za-z0-9]+" autocomplete="off" autocapitalize="characters" placeholder="请输入学号（字母或数字）"></label>
+        <label class="field">班级<input name="className" required maxlength="48" placeholder="请填写班级全称，如 动物科学 2401 班"></label>
+        <p class="note">每题限时 40 秒。进入下一题后无法返回修改，最后一题超时将自动交卷。</p>
+        <p class="status" id="signup-status" role="status"></p>
+        <button class="btn btn-primary" type="submit">开始答题 <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+      </form>
+    </section>
+
+    <section data-view="exam" aria-labelledby="exam-heading" hidden>
+      <div class="page-head"><h1 id="exam-heading">参赛答题</h1><p id="exam-person"></p></div>
+      <div class="exam-grid">
+        <article class="card question-card" aria-label="当前试题">
+          <div class="question-top"><span class="type-badge" id="question-type"></span><span id="question-topic"></span><span id="question-count"></span><span class="countdown" id="countdown" role="timer"></span></div>
+          <progress id="question-time" max="40" value="40" aria-label="本题剩余秒数"></progress>
+          <p class="assist" id="timeout-status" role="status"></p>
+          <fieldset>
+            <legend id="question-text" tabindex="-1"></legend>
+            <div class="options" id="options"></div>
+          </fieldset>
+          <p class="status" id="option-status" role="status"></p>
+          <div class="question-bottom">
+            <button class="btn btn-primary" type="button" id="next">下一题 <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+          </div>
+        </article>
+        <aside class="card answer-card" aria-labelledby="answer-heading">
+          <h2 id="answer-heading">答题卡</h2>
+          <div class="exam-meta assist"><span id="answered-count"></span><span id="elapsed" aria-label="已用时"></span></div>
+          <progress id="progress" value="0" max="50" aria-label="答题进度"></progress>
+          <div class="answer-group"><p class="assist">单选题</p><div class="number-grid" id="single-grid"></div></div>
+          <div class="answer-group"><p class="assist">判断题</p><div class="number-grid" id="judgment-grid"></div></div>
+          <div class="answer-group"><p class="assist">多选题</p><div class="number-grid" id="multiple-grid"></div></div>
+          <button class="btn btn-primary" type="button" id="submit-open">提交试卷</button>
+        </aside>
+      </div>
+    </section>
+
+    <section data-view="result" class="page-narrow" aria-labelledby="result-heading" hidden>
+      <article class="card result-card">
+        <span class="brand-logo"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg></span>
+        <h1 class="section-title" id="result-heading">试卷已提交</h1>
+        <p id="result-person" class="assist"></p>
+        <p class="result-score"><span id="score"></span><small> / 100 分</small></p>
+        <p id="result-detail"></p>
+        <div class="actions">
+          <a class="btn btn-ghost" href="#home">返回首页</a>
+        </div>
+        <div class="note class-rank" id="class-rank" role="status"></div>
+        <div class="result-links">
+          <button class="text-link" id="retry-rank" type="button" hidden>重新同步排名</button>
+          <a class="text-link" href="#register" id="change-person">其他同学报名</a>
+        </div>
+      </article>
+      <section class="card review-card" aria-labelledby="review-heading">
+        <h2 class="section-title" id="review-heading">错题解析</h2>
+        <p class="assist" id="review-summary"></p>
+        <div id="wrong-answers"></div>
+      </section>
+    </section>
+
+    <section data-view="teacher" class="page-narrow" aria-labelledby="teacher-heading" hidden>
+      <div class="page-head">
+        <h1 id="teacher-heading">教师后台</h1>
+        <p>教师后台仅限管理员登录。</p>
+      </div>
+      <article class="card form-card">
+        <a class="btn btn-primary" id="teacher-entry" hidden>前往管理员登录 <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
+        <p class="note" id="teacher-unconfigured">管理员入口暂未配置。</p>
+        <noscript><p class="note">请启用 JavaScript 以打开管理员入口。</p></noscript>
+      </article>
+    </section>
+    <noscript><p class="note">请启用 JavaScript 以使用报名、答题和成绩功能。</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>动物科技学院 · 实验室安全知识竞赛</span>
+      <a href="https://www.moe.gov.cn/srcsite/A16/moe_784/202302/t20230220_1045998.html" target="_blank" rel="noopener">教育部《高等学校实验室安全规范》 ↗</a>
+    </div>
+  </footer>
+
+  <dialog id="rules-dialog" aria-labelledby="rules-heading">
+    <h2 class="section-title" id="rules-heading">竞赛规则</h2>
+    <p>共 50 题，其中 25 道单选题、10 道判断题、15 道多选题。每题 2 分，满分 100 分。多选题正确选项数量因题而异，须选全且不多选才得分。</p>
+    <p>每题限时 40 秒，超时自动进入下一题。已跳过的题目不能返回，最后一题超时自动交卷。</p>
+    <p>班级排名先比较得分，再比较用时。得分和用时相同则并列。交卷后可查看错题解析。</p>
+    <form method="dialog" class="actions"><button class="btn btn-primary" autofocus>知道了</button></form>
+  </dialog>
+  <dialog id="submit-dialog" aria-labelledby="submit-heading">
+    <h2 class="section-title" id="submit-heading">确认交卷</h2>
+    <p id="submit-message"></p>
+    <form method="dialog" class="actions">
+      <button class="btn btn-ghost" value="cancel" autofocus>返回答题</button>
+      <button class="btn btn-primary" value="confirm">确认提交</button>
+    </form>
+  </dialog>
+
+  <script src="./assets/qrcode.min.js"></script>
+  <script src="./assets/questions.js?v=3"></script>
+  <script>
+
+    "use strict";
+
+
+    const settings = {
+      // 发布后自动采用当前网页地址，也可填写统一的公开报名页地址。
+      publicUrl: ""
+    };
+    const { questions, types, letters, grade, isCorrect } = contest;
+    const questionMillis = contest.secondsPerQuestion * 1000;
+    const storageKey = contest.id + ":state";
+    const $ = (id) => document.getElementById(id);
+    const emptyState = () => ({ draft: null, activeStudentId: "", records: [] });
+    let state = readState();
+    let activeView = "home";
+    let registrationUrl = "";
+
+    function readState() {
+      try {
+        const value = JSON.parse(localStorage.getItem(storageKey));
+        return value && Array.isArray(value.records) ? value : emptyState();
+      } catch {
+        return emptyState();
+      }
+    }
+
+    function saveState(value, statusId) {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(value));
+        state = value;
+        return true;
+      } catch {
+        $(statusId).textContent = "浏览器暂时无法保存数据。请检查存储设置或使用其他浏览器。";
+        return false;
+      }
+    }
+
+    function myResult() {
+      return state.records.find((record) => record.studentId === state.activeStudentId);
+    }
+
+    function navigate(view) {
+      if (location.hash === "#" + view) renderRoute();
+      else location.hash = view;
+    }
+
+    function renderRoute() {
+      const requested = location.hash.slice(1);
+      if (requested === "main") return;
+      let view = ["home", "register", "exam", "result", "teacher"].includes(requested) ? requested : "home";
+      if (view === "register" || view === "exam" || view === "result") {
+        if (myResult()) view = "result";
+        else if (state.draft?.participant.className) view = "exam";
+        else view = "register";
+      }
+      if (requested && view !== requested) {
+        history.replaceState(null, "", "#" + view);
+      }
+      const moved = view !== activeView;
+      activeView = view;
+      document.querySelectorAll("[data-view]").forEach((section) => {
+        section.hidden = section.dataset.view !== view;
+      });
+      const navView = view === "exam" || view === "result" ? "register" : view;
+      document.querySelectorAll("[data-nav]").forEach((link) => {
+        if (link.dataset.nav === navView) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      });
+      if (view === "exam") {
+        if (!Number.isFinite(state.draft.deadline)) {
+          const draft = { ...state.draft, deadline: Date.now() + questionMillis };
+          if (!saveState({ ...state, draft }, "option-status")) {
+            $("next").disabled = true;
+            $("submit-open").disabled = true;
+            return;
+          }
+        }
+        renderQuestion();
+        tick();
+        if (activeView !== "exam") return;
+      }
+      if (view === "result") renderResult();
+      if (moved) {
+        window.scrollTo(0, 0);
+        const heading = document.querySelector('[data-view="' + view + '"] h1');
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      }
+    }
+
+    function setupTeacherEntry() {
+      const configured = document.querySelector('meta[name="teacher-admin-url"]').content.trim();
+      const local = location.protocol === "file:" || ["localhost", "127.0.0.1"].includes(location.hostname);
+      if (!configured && !local) return;
+      try {
+        const url = new URL(configured || "http://127.0.0.1:8787/", location.href);
+        const localHttp = local && url.protocol === "http:" && ["localhost", "127.0.0.1"].includes(url.hostname);
+        if ((url.protocol !== "https:" && !localHttp) || url.username || url.password) return;
+        if (configured) adminUrl = url.href;
+        $("teacher-entry").href = url.href;
+        $("teacher-entry").hidden = false;
+        $("teacher-unconfigured").hidden = true;
+      } catch {
+        $("teacher-unconfigured").textContent = "管理员入口地址无效。";
+      }
+    }
+
+    function setupQr() {
+      const url = new URL(settings.publicUrl || location.href);
+      if (!["http:", "https:"].includes(url.protocol) || ["localhost", "127.0.0.1", "[::1]", "0.0.0.0"].includes(url.hostname)) return;
+      url.search = "";
+      url.hash = "register";
+      registrationUrl = url.href;
+      $("scan-note").textContent = "使用微信或手机相机打开报名页。";
+      $("copy-link").hidden = false;
+      $("scan-direct").hidden = true;
+      try {
+        const code = qrcode(0, "M");
+        code.addData(registrationUrl);
+        code.make();
+        const image = $("registration-qr");
+        image.src = code.createDataURL(5, 20);
+        image.hidden = false;
+        $("qr-fallback").setAttribute("hidden", "");
+      } catch {
+        $("scan-note").textContent = "可复制报名链接并发送到手机。";
+        $("scan-direct").hidden = false;
+      }
+    }
+
+    function formatDuration(milliseconds) {
+      const seconds = Math.floor(milliseconds / 1000);
+      return Math.floor(seconds / 60) + " 分 " + String(seconds % 60).padStart(2, "0") + " 秒";
+    }
+
+    function countAnswered(answers) {
+      return answers.filter((answer) => answer.length > 0).length;
+    }
+
+    function renderAnswerCard() {
+      const { answers, index } = state.draft;
+      const total = countAnswered(answers);
+      $("answered-count").textContent = "已作答 " + total + " / " + questions.length;
+      $("progress").value = total;
+      document.querySelectorAll("[data-question]").forEach((badge) => {
+        const number = Number(badge.dataset.question);
+        const answered = answers[number].length > 0;
+        const status = answered ? "已作答" : number < index ? "未答，已结束" : "未作答";
+        badge.dataset.state = answered ? "complete" : "empty";
+        badge.title = "第 " + (number + 1) + " 题，" + status;
+        if (number === index) badge.setAttribute("aria-current", "step");
+        else badge.removeAttribute("aria-current");
+      });
+      paintTimer();
+    }
+
+    function paintTimer() {
+      const draft = state.draft;
+      const left = Math.min(contest.secondsPerQuestion, Math.max(0, Math.ceil((draft.deadline - Date.now()) / 1000)));
+      $("countdown").textContent = "剩余 " + left + " 秒";
+      $("countdown").classList.toggle("urgent", left <= 10);
+      $("question-time").value = left;
+      $("elapsed").textContent = "用时 " + formatDuration(Math.max(0, Date.now() - draft.startedAt));
+    }
+
+    function tick() {
+      if (activeView !== "exam" || !state.draft) return;
+      const now = Date.now();
+      if (now >= state.draft.deadline) advanceQuestion(now, true);
+      else paintTimer();
+    }
+
+    function advanceQuestion(now, timedOut) {
+      const current = readState();
+      const draft = current.draft;
+      if (!draft || draft.index !== state.draft?.index || draft.deadline !== state.draft?.deadline) {
+        state = current;
+        renderRoute();
+        return;
+      }
+      const expired = now >= draft.deadline;
+      if (timedOut && !expired) return;
+      if (!expired && draft.index === questions.length - 1) {
+        confirmSubmit();
+        return;
+      }
+
+      const missed = expired ? 1 + Math.floor((now - draft.deadline) / questionMillis) : 1;
+      const index = draft.index + missed;
+      if ($("submit-dialog").open) $("submit-dialog").close("timeout");
+      if (index >= questions.length) {
+        const lastDeadline = draft.deadline + (questions.length - 1 - draft.index) * questionMillis;
+        submitExam(current, lastDeadline);
+        return;
+      }
+      const deadline = expired ? draft.deadline + missed * questionMillis : now + questionMillis;
+      if (saveState({ ...current, draft: { ...draft, index, deadline } }, "option-status")) {
+        renderQuestion();
+        if (expired) $("timeout-status").textContent = missed === 1 ? "上一题时间到，已自动进入下一题。" : "已自动跳过到时的题目。";
+        if (!document.hidden) $("question-text").focus({ preventScroll: false });
+      }
+    }
+
+    function renderQuestion() {
+      const { participant, answers, index } = state.draft;
+      const { type, topic, text, options } = questions[index];
+      const multiple = type === "multiple";
+      $("exam-person").textContent = participant.name + " · " + participant.className + " · 学号 " + participant.studentId;
+      $("question-type").textContent = types[type] + (multiple ? " · 可选多项" : "");
+      $("question-topic").textContent = topic;
+      $("question-count").textContent = (index + 1) + " / " + questions.length;
+      $("question-text").textContent = text;
+      $("option-status").textContent = "";
+      $("timeout-status").textContent = "";
+      $("next").childNodes[0].textContent = index === questions.length - 1 ? "检查并交卷 " : "下一题 ";
+      $("options").replaceChildren(...options.map((option, choice) => {
+        const label = document.createElement("label");
+        label.className = "option";
+        const input = document.createElement("input");
+        input.type = multiple ? "checkbox" : "radio";
+        input.name = "choice";
+        input.value = choice;
+        input.checked = answers[index].includes(choice);
+        const letter = document.createElement("span");
+        letter.className = "option-letter";
+        letter.textContent = letters[choice];
+        label.append(input, letter, document.createTextNode(option));
+        return label;
+      }));
+      renderAnswerCard();
+      $("next").disabled = false;
+      $("submit-open").disabled = false;
+    }
+
+    function classKey(name) {
+      return name.normalize("NFKC").replace(/\s+/gu, "").toLowerCase();
+    }
+
+    const rankSync = new Set();
+    let adminUrl = "";
+
+    function rankText(rank, size) {
+      return "第 " + rank + " 名 / " + size + " 人";
+    }
+
+    function renderLocalRank(result) {
+      if (!result.className) {
+        $("class-rank").textContent = "这次报名未记录班级，暂无班级排名。";
+        return;
+      }
+      const score = grade(result.answers);
+      const key = classKey(result.className);
+      const classmates = state.records.filter((entry) => entry.className && classKey(entry.className) === key);
+      const ahead = classmates.filter((entry) => {
+        const other = grade(entry.answers);
+        return other > score || (other === score && entry.durationMs < result.durationMs);
+      }).length;
+      $("class-rank").textContent = "本设备班级排名 · " + rankText(ahead + 1, classmates.length);
+    }
+
+    async function syncClassRank(result) {
+      if (!adminUrl || !result.className || !result.receipt) {
+        renderLocalRank(result);
+        return;
+      }
+      if (rankSync.has(result.receipt)) return;
+      rankSync.add(result.receipt);
+      $("retry-rank").hidden = true;
+      $("class-rank").textContent = "正在同步班级排名…";
+      try {
+        const response = await fetch(new URL("/api/class-result", adminUrl), {
+          method: "POST",
+          credentials: "omit",
+          signal: AbortSignal.timeout(8000),
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ contestId: contest.id, result })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || "班级排名暂未同步。");
+        if (myResult()?.receipt === result.receipt) {
+          $("class-rank").textContent = "班级排名 · " + rankText(data.rank, data.size);
+          $("retry-rank").textContent = "刷新班级排名";
+          $("retry-rank").hidden = false;
+        }
+      } catch (error) {
+        if (myResult()?.receipt === result.receipt) {
+          $("class-rank").textContent = "同步失败：" + (error.name === "Error" ? error.message : "请检查网络后重试。");
+          $("retry-rank").textContent = "重新同步排名";
+          $("retry-rank").hidden = false;
+        }
+      } finally {
+        rankSync.delete(result.receipt);
+      }
+    }
+
+    function renderResult() {
+      const result = myResult();
+      $("score").textContent = grade(result.answers);
+      $("result-person").textContent = [result.name, result.className, "学号 " + result.studentId].filter(Boolean).join(" · ");
+      $("result-detail").textContent = "已作答 " + countAnswered(result.answers) + " / " + questions.length + " 题 · 用时 " + formatDuration(result.durationMs);
+      $("retry-rank").hidden = true;
+      void syncClassRank(result);
+      const incorrect = questions.flatMap((question, index) => {
+        const { text, options, correct, explanation } = question;
+        const selected = result.answers[index];
+        if (isCorrect(selected, correct)) return [];
+        const details = document.createElement("details");
+        details.className = "review-item";
+        const summary = document.createElement("summary");
+        summary.textContent = "第 " + (index + 1) + " 题 · " + text;
+        const content = [
+          "你的作答：" + (selected.length ? selected.map((i) => letters[i] + " " + options[i]).join("；") : "未作答"),
+          "正确答案：" + correct.map((i) => letters[i] + " " + options[i]).join("；"),
+          explanation
+        ].map((line) => {
+          const p = document.createElement("p");
+          p.textContent = line;
+          return p;
+        });
+        details.append(summary, ...content);
+        return [details];
+      });
+      $("review-summary").textContent = incorrect.length ? "共 " + incorrect.length + " 道错题或未答题，点开查看解析。" : "全部答对，没有错题。";
+      if (incorrect.length) incorrect[0].open = true;
+      $("wrong-answers").replaceChildren(...incorrect);
+    }
+
+
+
+    function confirmSubmit() {
+      const dialog = $("submit-dialog");
+      const remaining = questions.length - countAnswered(state.draft.answers);
+      $("submit-message").textContent = remaining
+        ? "还有 " + remaining + " 题未作答，未答题计 0 分。提交后答案将锁定。"
+        : "你已作答全部试题，提交后答案将锁定。";
+      dialog.returnValue = "";
+      dialog.dataset.deadline = String(state.draft.deadline);
+      dialog.showModal();
+    }
+
+    $("signup-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const name = form.get("name").trim();
+      const studentId = form.get("studentId").trim().toUpperCase();
+      const className = form.get("className").trim();
+      $("signup-status").textContent = "";
+      if (!name || name.length > 32 || !className || className.length > 48 || !/^[A-Z0-9]{1,32}$/.test(studentId)) {
+        $("signup-status").textContent = "请填写姓名、班级和有效学号。";
+        return;
+      }
+      const latest = readState();
+      if (latest.draft?.participant.className) {
+        state = latest;
+        navigate("exam");
+        return;
+      }
+      const exists = latest.records.some((record) => record.studentId === studentId);
+      const now = Date.now();
+      const draft = exists ? latest.draft : {
+        answers: questions.map(() => []), index: 0, startedAt: now,
+        participant: { name, studentId, className }, deadline: now + questionMillis
+      };
+      if (saveState({ ...latest, draft, activeStudentId: studentId }, "signup-status")) {
+        event.currentTarget.reset();
+        navigate(exists ? "result" : "exam");
+      }
+    });
+
+    $("options").addEventListener("change", (event) => {
+      const input = event.target;
+      const latest = readState();
+      const draft = latest.draft;
+      if (!draft || draft.index !== state.draft?.index || draft.deadline !== state.draft?.deadline) {
+        state = latest;
+        renderRoute();
+        return;
+      }
+      if (Date.now() >= draft.deadline) {
+        advanceQuestion(Date.now(), true);
+        return;
+      }
+      const index = draft.index;
+      const choice = Number(input.value);
+      const status = $("option-status");
+      status.textContent = "";
+      const selected = questions[index].type === "multiple"
+        ? (input.checked ? [...draft.answers[index], choice] : draft.answers[index].filter((item) => item !== choice))
+        : [choice];
+      const answers = draft.answers.map((answer, number) => number === index ? selected : answer);
+      if (saveState({ ...latest, draft: { ...draft, answers } }, "option-status")) renderAnswerCard();
+      else {
+        const error = status.textContent;
+        renderQuestion();
+        status.textContent = error;
+      }
+    });
+
+    $("next").addEventListener("click", () => advanceQuestion(Date.now(), false));
+
+    questions.forEach(({ type }, index) => {
+      const badge = document.createElement("span");
+      badge.textContent = index + 1;
+      badge.dataset.question = index;
+      $(type + "-grid").append(badge);
+    });
+
+    function submitExam(latest, submittedAt) {
+      const draft = latest.draft;
+      const { name, studentId, className } = draft.participant;
+      const record = {
+        name, studentId, className, answers: draft.answers, submittedAt,
+        receipt: Array.from(crypto.getRandomValues(new Uint8Array(32)), (byte) => byte.toString(16).padStart(2, "0")).join(""),
+        durationMs: Math.min(questionMillis * questions.length, Math.floor(Math.max(0, submittedAt - draft.startedAt) / 1000) * 1000)
+      };
+      const hasRecord = latest.records.some((item) => item.studentId === studentId);
+      const records = hasRecord ? latest.records : [...latest.records, record];
+      if (saveState({ ...latest, draft: null, records }, "option-status")) navigate("result");
+    }
+
+    $("submit-open").addEventListener("click", () => {
+      if (Date.now() >= state.draft.deadline) tick();
+      else confirmSubmit();
+    });
+    $("submit-dialog").addEventListener("close", (event) => {
+      if (event.currentTarget.returnValue !== "confirm") return;
+      const latest = readState();
+      if (!latest.draft) {
+        state = latest;
+        renderRoute();
+        return;
+      }
+      if (String(latest.draft.deadline) !== event.currentTarget.dataset.deadline) return;
+      if (Date.now() >= latest.draft.deadline) {
+        state = latest;
+        tick();
+        return;
+      }
+      submitExam(latest, Date.now());
+    });
+
+    $("retry-rank").addEventListener("click", () => void syncClassRank(myResult()));
+
+    $("change-person").addEventListener("click", (event) => {
+      event.preventDefault();
+      const latest = readState();
+      if (saveState({ ...latest, activeStudentId: "" }, "result-detail")) navigate("register");
+    });
+
+    $("rules-open").addEventListener("click", () => $("rules-dialog").showModal());
+    $("copy-link").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(registrationUrl);
+        $("scan-note").textContent = "报名链接已复制。";
+      } catch {
+        window.prompt("复制此报名链接", registrationUrl);
+      }
+    });
+
+    window.addEventListener("hashchange", renderRoute);
+    window.addEventListener("storage", (event) => {
+      if (event.key === storageKey || event.key === null) {
+        state = readState();
+        renderRoute();
+      }
+    });
+
+    setupTeacherEntry();
+    setupQr();
+    renderRoute();
+    document.addEventListener("visibilitychange", tick);
+    setInterval(tick, 200);
+  </script>
+</body>
+</html>
