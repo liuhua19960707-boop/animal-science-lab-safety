@@ -41,7 +41,7 @@
         <div class="hero-body">
           <span class="eyebrow">学院线上竞赛</span>
           <h1 id="home-heading">实验室安全<span>知识竞赛</span></h1>
-          <p>围绕消防、危险化学品与生物安全，用 50 道情景题检验实验室安全判断。</p>
+          <p>用 40 道题考查实验室日常防护、隐患排查、事故预防和应急处置。</p>
           <div class="actions">
             <a class="btn btn-primary" href="#register">报名参赛 <svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></a>
             <button class="btn btn-ghost" type="button" id="rules-open">竞赛规则</button>
@@ -52,18 +52,21 @@
         <section class="card overview" aria-labelledby="overview-heading">
           <div class="overview-head">
             <h2 class="section-title" id="overview-heading">竞赛概览</h2>
-            <p class="assist">每题 2 分 · 满分 100 分</p>
+            <p class="assist">单选、判断每题 2 分 · 多选每题 4 分</p>
           </div>
           <div class="numbers" aria-label="试题构成">
-            <div><strong>50</strong><span>总题数</span></div>
-            <div><strong>25</strong><span>单选题</span></div>
+            <div><strong>40</strong><span>总题数</span></div>
+            <div><strong>20</strong><span>单选题</span></div>
             <div><strong>10</strong><span>判断题</span></div>
-            <div><strong>15</strong><span>多选题</span></div>
+            <div><strong>10</strong><span>多选题</span></div>
           </div>
           <div class="topics">
             <div class="topic"><span class="topic-mark mark-fire"><svg class="icon" aria-hidden="true"><use href="#icon-fire"/></svg></span>消防安全</div>
             <div class="topic"><span class="topic-mark mark-flask"><svg class="icon" aria-hidden="true"><use href="#icon-flask"/></svg></span>危险化学品</div>
             <div class="topic"><span class="topic-mark mark-bio"><svg class="icon" aria-hidden="true"><use href="#icon-bio"/></svg></span>生物安全</div>
+            <div class="topic"><span class="topic-mark mark-flask"><svg class="icon" aria-hidden="true"><use href="#icon-chart"/></svg></span>用电与设备</div>
+            <div class="topic"><span class="topic-mark mark-bio"><svg class="icon" aria-hidden="true"><use href="#icon-shield"/></svg></span>防护与废物</div>
+            <div class="topic"><span class="topic-mark mark-fire"><svg class="icon" aria-hidden="true"><use href="#icon-arrow"/></svg></span>排查与应急</div>
           </div>
         </section>
         <section class="card join-card" aria-labelledby="scan-heading">
@@ -88,6 +91,10 @@
       <div class="page-head">
         <h1 id="register-heading">报名参赛</h1>
         <p>填写姓名、学号和班级后开始作答。</p>
+      </div>
+      <div class="note previous-result" id="previous-result" hidden>
+        <button class="text-link" id="previous-rank" type="button">同步并查看上一版班级排名</button>
+        <p id="previous-rank-status" role="status"></p>
       </div>
       <form id="signup-form" class="card form-card signup-form">
         <label class="field">姓名<input name="name" required maxlength="32" autocomplete="name" placeholder="请输入姓名"></label>
@@ -118,7 +125,7 @@
         <aside class="card answer-card" aria-labelledby="answer-heading">
           <h2 id="answer-heading">答题卡</h2>
           <div class="exam-meta assist"><span id="answered-count"></span><span id="elapsed" aria-label="已用时"></span></div>
-          <progress id="progress" value="0" max="50" aria-label="答题进度"></progress>
+          <progress id="progress" value="0" max="40" aria-label="答题进度"></progress>
           <div class="answer-group"><p class="assist">单选题</p><div class="number-grid" id="single-grid"></div></div>
           <div class="answer-group"><p class="assist">判断题</p><div class="number-grid" id="judgment-grid"></div></div>
           <div class="answer-group"><p class="assist">多选题</p><div class="number-grid" id="multiple-grid"></div></div>
@@ -173,7 +180,7 @@
 
   <dialog id="rules-dialog" aria-labelledby="rules-heading">
     <h2 class="section-title" id="rules-heading">竞赛规则</h2>
-    <p>共 50 题，其中 25 道单选题、10 道判断题、15 道多选题。每题 2 分，满分 100 分。多选题正确选项数量因题而异，须选全且不多选才得分。</p>
+    <p>共 40 题，满分 100 分。20 道单选、10 道判断，每题 2 分；10 道多选，每题 4 分，须选全且不多选才得分。</p>
     <p>每题限时 40 秒，超时自动进入下一题。已跳过的题目不能返回，最后一题超时自动交卷。</p>
     <p>班级排名先比较得分，再比较用时。得分和用时相同则并列。交卷后可查看错题解析。</p>
     <form method="dialog" class="actions"><button class="btn btn-primary" autofocus>知道了</button></form>
@@ -188,7 +195,7 @@
   </dialog>
 
   <script src="./assets/qrcode.min.js"></script>
-  <script src="./assets/questions.js?v=3"></script>
+  <script src="./assets/questions.js?v=4"></script>
   <script>
 
     "use strict";
@@ -398,7 +405,7 @@
       const { type, topic, text, options } = questions[index];
       const multiple = type === "multiple";
       $("exam-person").textContent = participant.name + " · " + participant.className + " · 学号 " + participant.studentId;
-      $("question-type").textContent = types[type] + (multiple ? " · 可选多项" : "");
+      $("question-type").textContent = types[type] + " · " + contest.pointsByType[type] + " 分";
       $("question-topic").textContent = topic;
       $("question-count").textContent = (index + 1) + " / " + questions.length;
       $("question-text").textContent = text;
@@ -429,7 +436,17 @@
     }
 
     const rankSync = new Set();
+    const previousContestId = "animal-science-lab-safety-v3";
     let adminUrl = "";
+
+    function previousResult() {
+      try {
+        const archive = JSON.parse(localStorage.getItem(previousContestId + ":state"));
+        return archive?.records?.find((record) => record.studentId === archive.activeStudentId && record.receipt);
+      } catch {
+        return null;
+      }
+    }
 
     function rankText(rank, size) {
       return "第 " + rank + " 名 / " + size + " 人";
@@ -450,6 +467,34 @@
       $("class-rank").textContent = "本设备班级排名 · " + rankText(ahead + 1, classmates.length);
     }
 
+    async function requestRank(result, edition) {
+      let error;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const controller = typeof AbortController === "function" ? new AbortController() : null;
+        const timeout = controller && setTimeout(() => controller.abort(), 12000);
+        try {
+          const response = await fetch(new URL("/api/class-result", adminUrl), {
+            method: "POST",
+            credentials: "omit",
+            ...(controller ? { signal: controller.signal } : {}),
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ contestId: edition, result })
+          });
+          const data = await response.json().catch(() => null);
+          if (response.ok && Number.isInteger(data?.rank) && data.rank > 0 && Number.isInteger(data.size) && data.size >= data.rank) {
+            return data;
+          }
+          error = new Error(data?.error || "成绩服务暂时未响应，请稍后重试。");
+          if (response.status >= 400 && response.status < 500 && ![408, 429].includes(response.status) && data?.error) break;
+        } catch {
+          error = new Error("当前网络无法连接排名服务。请检查网络后重试。");
+        } finally {
+          clearTimeout(timeout);
+        }
+      }
+      throw error;
+    }
+
     async function syncClassRank(result) {
       if (!adminUrl || !result.className || !result.receipt) {
         renderLocalRank(result);
@@ -460,15 +505,7 @@
       $("retry-rank").hidden = true;
       $("class-rank").textContent = "正在同步班级排名…";
       try {
-        const response = await fetch(new URL("/api/class-result", adminUrl), {
-          method: "POST",
-          credentials: "omit",
-          signal: AbortSignal.timeout(8000),
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ contestId: contest.id, result })
-        });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || "班级排名暂未同步。");
+        const data = await requestRank(result, contest.id);
         if (myResult()?.receipt === result.receipt) {
           $("class-rank").textContent = "班级排名 · " + rankText(data.rank, data.size);
           $("retry-rank").textContent = "刷新班级排名";
@@ -476,7 +513,7 @@
         }
       } catch (error) {
         if (myResult()?.receipt === result.receipt) {
-          $("class-rank").textContent = "同步失败：" + (error.name === "Error" ? error.message : "请检查网络后重试。");
+          $("class-rank").textContent = "班级排名尚未同步。" + error.message;
           $("retry-rank").textContent = "重新同步排名";
           $("retry-rank").hidden = false;
         }
@@ -632,6 +669,22 @@
     });
 
     $("retry-rank").addEventListener("click", () => void syncClassRank(myResult()));
+    $("previous-rank").addEventListener("click", async (event) => {
+      const button = event.currentTarget;
+      const record = previousResult();
+      if (!record || !adminUrl) return;
+      button.disabled = true;
+      const status = $("previous-rank-status");
+      status.textContent = "正在同步上一版成绩…";
+      try {
+        const ranking = await requestRank(record, previousContestId);
+        status.textContent = "上一版班级排名 · " + rankText(ranking.rank, ranking.size);
+      } catch (error) {
+        status.textContent = error.message;
+      } finally {
+        button.disabled = false;
+      }
+    });
 
     $("change-person").addEventListener("click", (event) => {
       event.preventDefault();
@@ -658,6 +711,7 @@
     });
 
     setupTeacherEntry();
+    $("previous-result").hidden = !adminUrl || !previousResult();
     setupQr();
     renderRoute();
     document.addEventListener("visibilitychange", tick);
