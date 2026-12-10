@@ -90,7 +90,7 @@
     <section data-view="register" class="page-narrow" aria-labelledby="register-heading" hidden>
       <div class="page-head">
         <h1 id="register-heading">报名参赛</h1>
-        <p>填写姓名、学号和班级后开始作答。</p>
+        <p>填写姓名、学号和班级后开始作答。每个学号限报一次。</p>
       </div>
       <div class="note previous-result" id="previous-result" hidden>
         <button class="text-link" id="previous-rank" type="button">同步并查看上一版总排名</button>
@@ -457,32 +457,36 @@
       $("total-rank").textContent = "本设备总排名 · " + rankText(ahead + 1, state.records.length);
     }
 
-    async function requestRank(result, edition) {
+    async function requestContest(path, payload, isValid, unavailable) {
       let error;
       for (let attempt = 0; attempt < 2; attempt++) {
         const controller = typeof AbortController === "function" ? new AbortController() : null;
         const timeout = controller && setTimeout(() => controller.abort(), 12000);
         try {
-          const response = await fetch(new URL("/api/result", adminUrl), {
+          const response = await fetch(new URL(path, adminUrl), {
             method: "POST",
             credentials: "omit",
             ...(controller ? { signal: controller.signal } : {}),
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ contestId: edition, result })
+            body: JSON.stringify(payload)
           });
           const data = await response.json().catch(() => null);
-          if (response.ok && Number.isInteger(data?.rank) && data.rank > 0 && Number.isInteger(data.size) && data.size >= data.rank) {
-            return data;
-          }
-          error = new Error(data?.error || "成绩服务暂时未响应，请稍后重试。");
+          if (response.ok && isValid(data)) return data;
+          error = new Error(data?.error || unavailable);
           if (response.status >= 400 && response.status < 500 && ![408, 429].includes(response.status) && data?.error) break;
         } catch {
-          error = new Error("当前网络无法连接排名服务。请检查网络后重试。");
+          error = new Error(unavailable);
         } finally {
           clearTimeout(timeout);
         }
       }
       throw error;
+    }
+
+    function requestRank(result, edition) {
+      return requestContest("/api/result", { contestId: edition, result },
+        (data) => Number.isInteger(data?.rank) && data.rank > 0 && Number.isInteger(data.size) && data.size >= data.rank,
+        "成绩服务暂时无法连接，请检查网络后重试。");
     }
 
     async function syncTotalRank(result) {
@@ -557,9 +561,16 @@
       dialog.showModal();
     }
 
-    $("signup-form").addEventListener("submit", (event) => {
+    function newReceipt() {
+      return Array.from(crypto.getRandomValues(new Uint8Array(32)), (byte) => byte.toString(16).padStart(2, "0")).join("");
+    }
+
+    $("signup-form").addEventListener("submit", async (event) => {
       event.preventDefault();
-      const form = new FormData(event.currentTarget);
+      const element = event.currentTarget;
+      const button = element.querySelector('[type="submit"]');
+      if (button.disabled) return;
+      const form = new FormData(element);
       const name = form.get("name").trim();
       const studentId = form.get("studentId").trim().toUpperCase();
       const className = form.get("className").trim();
@@ -568,21 +579,56 @@
         $("signup-status").textContent = "请填写姓名、班级和有效学号。";
         return;
       }
-      const latest = readState();
+      let latest = readState();
       if (latest.draft?.participant.className) {
         state = latest;
         navigate("exam");
         return;
       }
-      const exists = latest.records.some((record) => record.studentId === studentId);
+      const existing = latest.records.find((record) => record.studentId === studentId);
+      if (existing) {
+        if (existing.name !== name) {
+          $("signup-status").textContent = "该学号已报名或交卷，请核对信息或联系老师。";
+        } else if (saveState({ ...latest, activeStudentId: studentId }, "signup-status")) {
+          element.reset();
+          navigate("result");
+        }
+        return;
+      }
+      const participant = { name, studentId, className };
+      const pending = latest.pendingRegistrations || {};
+      const receipt = pending[studentId] || newReceipt();
+      if (adminUrl) {
+        if (!saveState({ ...latest, pendingRegistrations: { ...pending, [studentId]: receipt } }, "signup-status")) return;
+        button.disabled = true;
+        $("signup-status").textContent = "正在确认报名…";
+        try {
+          await requestContest("/api/register", { contestId: contest.id, participant, receipt },
+            (data) => data?.registered === true, "暂时无法确认报名，请检查网络后重试。");
+        } catch (error) {
+          $("signup-status").textContent = error.message;
+          return;
+        } finally {
+          button.disabled = false;
+        }
+        latest = readState();
+      }
+      if (latest.draft?.participant.className || latest.records.some((record) => record.studentId === studentId)) {
+        state = latest;
+        navigate(latest.draft?.participant.className ? "exam" : "result");
+        return;
+      }
       const now = Date.now();
-      const draft = exists ? latest.draft : {
+      const draft = {
         answers: questions.map(() => []), index: 0, startedAt: now,
-        participant: { name, studentId, className }, deadline: now + questionMillis
+        participant, receipt, deadline: now + questionMillis
       };
-      if (saveState({ ...latest, draft, activeStudentId: studentId }, "signup-status")) {
-        event.currentTarget.reset();
-        navigate(exists ? "result" : "exam");
+      const pendingRegistrations = { ...latest.pendingRegistrations };
+      delete pendingRegistrations[studentId];
+      if (saveState({ ...latest, draft, activeStudentId: studentId, pendingRegistrations }, "signup-status")) {
+        $("signup-status").textContent = "";
+        element.reset();
+        navigate("exam");
       }
     });
 
@@ -629,7 +675,7 @@
       const { name, studentId, className } = draft.participant;
       const record = {
         name, studentId, className, answers: draft.answers, submittedAt,
-        receipt: Array.from(crypto.getRandomValues(new Uint8Array(32)), (byte) => byte.toString(16).padStart(2, "0")).join(""),
+        receipt: draft.receipt || newReceipt(),
         durationMs: Math.min(questionMillis * questions.length, Math.floor(Math.max(0, submittedAt - draft.startedAt) / 1000) * 1000)
       };
       const hasRecord = latest.records.some((item) => item.studentId === studentId);
