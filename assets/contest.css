@@ -143,7 +143,7 @@ progress::-moz-progress-bar { background: var(--teal); }
 .result-score { font-size: 62px; line-height: 1.2; font-weight: 850; letter-spacing: -.07em; color: var(--rust); margin-block: 10px; font-variant-numeric: tabular-nums; }
 .result-score small { font-size: 17px; letter-spacing: normal; color: var(--muted); }
 .result-card .actions { justify-content: center; margin-block: 17px 12px; }
-.class-rank { background: #e2f5ee; color: #075c50; font-weight: 750; }
+.total-rank { background: #e2f5ee; color: #075c50; font-weight: 750; }
 .previous-result { margin-bottom: 14px; }
 .result-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 16px; margin-top: 12px; }
 .review-card { margin-top: 16px; padding: clamp(21px, 5vw, 34px); }
